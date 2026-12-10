@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Aplicação · Nômax</title>
+  <meta name="description" content="Onde sua empresa perde oportunidades? Responda algumas perguntas sobre o seu negócio.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- dataLayer pronto para o GTM -->
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!--
+    GTM: colar aqui o snippet do <head> do Google Tag Manager (José configura depois).
+    O snippet <noscript> do GTM entra logo depois da abertura do <body>.
+  -->
+</head>
+<body>
+  <!-- GTM (noscript): colar aqui. -->
+
+  <!-- Assinatura compacta da Nômax (vetor). Cor via currentColor. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="nmx" viewBox="0 0 286.66 64">
+      <path fill-rule="evenodd" d="M3.89 0L60.71 0C63.3 0 64.6 1.29 64.6 3.89L64.6 7.78L43.66 40.67L43.66 57.72C43.66 58.91 42.96 59.71 41.57 60.11L21.83 64L21.83 40.97L0 8.07L0 3.89C0 1.29 1.29 0 3.89 0ZM10.17 8.07L28.71 37.98L28.71 51.74L35.89 51.74L35.89 37.98L54.43 8.07Z M88.73 60.5L88.73 8.47L99.54 8.47L100.58 16.86L101 16.86C102.75 13.86 105.06 11.52 107.93 9.83C110.86 8.09 114.47 7.21 118.73 7.21C122.93 7.21 126.53 8.12 129.53 9.94C132.54 11.69 134.85 14.35 136.46 17.91C138.06 21.41 138.87 25.74 138.87 30.92L138.87 60.5L126.39 60.5L126.39 32.18C126.39 27.56 125.41 24.03 123.45 21.58C121.56 19.06 118.63 17.81 114.64 17.81C112.05 17.81 109.74 18.43 107.72 19.69C105.76 20.96 104.18 22.77 103 25.15C101.88 27.45 101.32 30.29 101.32 33.64L101.32 60.5Z M145.37 60.5L145.37 8.47L156.39 8.47L157.54 17.18L157.96 17.18C159.57 13.82 161.8 11.34 164.67 9.73C167.54 8.05 170.82 7.21 174.53 7.21C177.19 7.21 179.6 7.6 181.77 8.37C183.94 9.07 185.86 10.18 187.54 11.73C189.21 13.19 190.58 15.15 191.63 17.6L192.05 17.6C193.94 14.24 196.35 11.69 199.29 9.94C202.22 8.12 205.89 7.21 210.3 7.21C214.28 7.21 217.71 8.12 220.58 9.94C223.52 11.69 225.79 14.35 227.4 17.91C229.07 21.41 229.91 25.74 229.91 30.92L229.91 60.5L217.43 60.5L217.43 32.18C217.43 27.56 216.52 24.03 214.71 21.58C212.89 19.06 210.02 17.81 206.1 17.81C203.73 17.81 201.59 18.33 199.71 19.38C197.89 20.43 196.45 22.04 195.4 24.21C194.43 26.3 193.94 28.96 193.94 32.18L193.94 60.5L181.35 60.5L181.35 32.18C181.35 27.56 180.44 24.03 178.62 21.58C176.8 19.06 174.04 17.81 170.34 17.81C168.1 17.81 166.04 18.43 164.15 19.69C162.33 20.96 160.83 22.77 159.64 25.15C158.52 27.45 157.96 30.29 157.96 33.64L157.96 60.5Z M232.75 60.5L251.52 34.48L232.75 8.47L246.28 8.47L259.49 27.56L259.91 27.56L273.13 8.47L286.66 8.47L267.89 34.48L286.66 60.5L273.13 60.5L259.91 41.3L259.49 41.3L246.28 60.5Z"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- Lateral (desktop): assinatura, etapa e lista numerada -->
+    <aside class="side" aria-label="Etapas da aplicação">
+      <span class="brand"><svg viewBox="0 0 286.66 64" role="img" aria-label="Nômax" fill="currentColor"><use href="#nmx"/></svg></span>
+
+      <div class="side-body">
+        <span class="label">Aplicação</span>
+        <ol class="stages" id="stages"></ol>
+      </div>
+
+      <p class="side-foot">Direção e implementação de funil.</p>
+    </aside>
+
+    <main class="main">
+      <!-- Topo: no celular fica fixo (assinatura, contador e progresso). No desktop, só a barra. -->
+      <div class="mtop">
+        <div class="mhead">
+          <span class="brand"><svg viewBox="0 0 286.66 64" role="img" aria-label="Nômax" fill="currentColor"><use href="#nmx"/></svg></span>
+          <span class="count" data-count></span>
+        </div>
+
+        <div class="progress" id="progress" role="progressbar" aria-label="Progresso da aplicação" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0">
+          <span class="progress-fill" id="progress-fill"></span>
+        </div>
+      </div>
+
+      <div class="topbar">
+        <button type="button" class="back" id="back" hidden><span class="back-arrow" aria-hidden="true">←</span> Voltar</button>
+        <span class="count" data-count></span>
+      </div>
+
+      <!-- As telas são montadas pelo app.js a partir do questions.js -->
+      <div class="stage-area" id="host" aria-live="off">
+        <noscript><p class="q-help">Ative o JavaScript para preencher a aplicação.</p></noscript>
+      </div>
+    </main>
+  </div>
+
+  <!-- Honeypot contra bots (o app.js descarta o envio se vier preenchido) -->
+  <div class="hp" aria-hidden="true">
+    <label for="nmx-ck">Deixe em branco</label>
+    <input type="text" id="nmx-ck" name="nmx_ck" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

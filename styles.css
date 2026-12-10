@@ -1,0 +1,624 @@
+/* =========================================================
+   Nômax · Formulário de aplicação
+   Identidade: manual de identidade visual (dez/2026)
+   Só 6 tokens de cor. Coral = um ponto por tela (botão de continuar).
+   ========================================================= */
+
+:root {
+  --night: #000051;  /* Alucard Night: principal, texto, logo */
+  --white: #FFFFFF;  /* fundo e leitura */
+  --coral: #FF714D;  /* acento: UM por tela */
+  --field: #F4F4F7;  /* apoio, lateral */
+  --hair:  #DCDCE4;  /* fio de 1px, bordas */
+  --muted: #56566B;  /* texto secundário */
+  --sans: "DM Sans", Arial, sans-serif;
+
+  /* Cantos. O manual pede cantos retos; arredondado a pedido do José.
+     Para voltar ao manual: --r: 0; --r-lg: 0; --r-sm: 0; */
+  --r: 12px;      /* campos e opções */
+  --r-lg: 16px;   /* cartões da escolha final */
+  --r-sm: 7px;    /* tecla A/B/C, kbd */
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);   /* saída longa e macia para revelações */
+  --side-w: 296px;
+  --gutter: 20px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;   /* sem o flash cinza/azul ao tocar */
+  overscroll-behavior-y: none;                /* puxar a página não recarrega o formulário */
+}
+body {
+  margin: 0;
+  font: 400 16px/1.5 var(--sans);
+  font-optical-sizing: auto;
+  background: var(--white);
+  color: var(--night);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { font-weight: 600; line-height: 1.1; letter-spacing: -.02em; margin: 0; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+/* Controles: toque responde na hora (sem espera de duplo toque) e o texto não é selecionado no toque longo */
+button, a, [role="button"], [role="radio"], [role="checkbox"] {
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+a { color: var(--night); text-underline-offset: 3px; }
+
+:focus-visible { outline: 2px solid var(--night); outline-offset: 2px; }
+
+.label { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .01em; }
+.rule  { height: 1px; background: var(--hair); border: 0; margin: 0; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Estrutura ---------- */
+.app {
+  display: grid;
+  grid-template-columns: var(--side-w) 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Lateral (desktop) */
+.side {
+  position: sticky; top: 0;
+  height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column;
+  padding: 40px 36px 36px;
+  background: var(--field);
+  border-right: 1px solid var(--hair);
+}
+.brand { display: block; width: 96px; color: var(--night); line-height: 0; }
+.brand svg { width: 100%; height: auto; display: block; }
+
+.side-body { margin-top: auto; margin-bottom: auto; padding: 48px 0; }
+.side-body .label { display: block; margin-bottom: 20px; }
+
+.stages-wrap { position: relative; }
+.stages { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.stage {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--muted);
+  transition: color .3s var(--ease);
+}
+.stage-n { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; min-width: 18px; }
+.stage-t { font-size: 15px; font-weight: 500; transition: transform .45s var(--ease-out); }
+.stage.is-done { color: var(--night); }
+.stage.is-active { color: var(--night); }
+.stage.is-active .stage-t { font-weight: 600; transform: translateX(6px); }
+.stage.is-active .stage-n { color: var(--night); }
+
+/* Marcador da etapa ativa: fio Night que desliza entre as etapas */
+.stage-ind {
+  position: absolute; left: -36px; top: 0;
+  width: 3px; height: 48px;
+  background: var(--night);
+  border-radius: 0 3px 3px 0;
+  opacity: 0;
+  transform: translateY(0);
+  transition: transform .55s var(--ease-out), opacity .3s;
+}
+.stage-ind.is-on { opacity: 1; }
+
+.side-foot { font-size: 13px; color: var(--muted); }
+
+/* Área principal */
+.main {
+  display: flex; flex-direction: column;
+  min-width: 0;
+  min-height: 100vh; min-height: 100dvh;
+}
+
+/* Cabeçalho do mobile (assinatura + contador). Escondido no desktop. */
+.mhead { display: none; }
+
+/* Barra de progresso: trilho em fio, preenchimento em Night.
+   Anima com transform (scaleX) para não forçar layout. */
+.progress {
+  position: relative;
+  height: 3px;
+  background: var(--hair);
+  overflow: hidden;
+}
+.progress-fill {
+  position: absolute; inset: 0;
+  background: var(--night);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform .7s var(--ease-out);
+}
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 56px;
+  padding: 12px 56px;
+}
+.back {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 0;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  transition: color .2s, opacity .3s;
+}
+
+.back[hidden] { display: inline-flex; visibility: hidden; opacity: 0; }
+.back-arrow { transition: transform .25s var(--ease); }
+
+
+.count { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.count strong { color: var(--night); font-weight: 600; }
+/* O número do contador sobe a cada pergunta */
+.count-n { display: inline-block; animation: sobe-num .45s var(--ease-out) both; }
+@keyframes sobe-num { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Palco da pergunta */
+.stage-area {
+  flex: 1;
+  display: flex; align-items: center;
+  padding: 24px 56px 64px;
+}
+.screen { width: 100%; max-width: 600px; }
+
+.eyebrow { display: none; margin-bottom: 14px; }
+
+.q-title {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  max-width: 22ch;
+}
+.q-title label { cursor: inherit; }
+.q-title:focus { outline: none; }
+.q-help { margin-top: 12px; color: var(--muted); font-size: 16px; }
+.q-body { margin-top: 32px; }
+
+/* Tela de abertura */
+.intro .q-title { font-size: 52px; max-width: 15ch; }
+.intro .q-help { font-size: 18px; max-width: 46ch; margin-top: 20px; }
+.intro .actions { margin-top: 40px; }
+
+/* ---------- Campos ---------- */
+.field { position: relative; }
+/* Anel de foco que "assenta" no campo (só transform + opacity) */
+.field::after {
+  content: "";
+  position: absolute; inset: 0;
+  border: 2px solid var(--night);
+  border-radius: var(--r);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity .2s, transform .35s var(--ease-out);
+}
+.field:focus-within::after { opacity: 1; transform: none; }
+
+.input {
+  display: block; width: 100%;
+  padding: 16px 18px;
+  font-size: 18px;
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  color: var(--night);
+  -webkit-appearance: none; appearance: none;
+  transition: border-color .2s;
+}
+.input::placeholder { color: var(--muted); opacity: .6; transition: opacity .2s; }
+.input:focus::placeholder { opacity: .35; }
+
+.input:focus { outline: none; border-color: var(--night); }
+textarea.input { min-height: 136px; resize: vertical; line-height: 1.5; }
+.input[aria-invalid="true"] { border-color: var(--night); }
+
+.fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 20px; }
+.field-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+
+/* Erro: Night, sem vermelho (fora da paleta) */
+.error {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 24px;
+  margin-top: 10px;
+  font-size: 14px; font-weight: 500; color: var(--night);
+}
+.error:empty { visibility: hidden; }
+.error-mark {
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--night); color: var(--white);
+  font-size: 11px; font-weight: 600; line-height: 1;
+}
+.error.show .error-mark { animation: pop .4s var(--ease-out) both; }
+
+/* ---------- Opções ---------- */
+.options { display: grid; gap: 8px; }
+.option {
+  position: relative;
+  display: flex; align-items: center; gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 16px;
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: border-color .2s, background-color .25s, transform .15s var(--ease);
+}
+/* Preenchimento suave que entra da esquerda ao selecionar */
+.option::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--field);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .4s var(--ease-out);
+}
+.option > * { position: relative; }
+
+.option:active { transform: scale(.98); }
+.option[aria-checked="true"] { border-color: var(--night); font-weight: 600; }
+.option[aria-checked="true"]::before { transform: scaleX(1); }
+
+.option-text { flex: 1; transition: transform .3s var(--ease-out); }
+
+
+/* Marca à esquerda: tecla (A, B, C) que vira bloco Night quando selecionada */
+.key {
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-sm);
+  background: var(--white);
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.option[aria-checked="true"] .key {
+  background: var(--night); border-color: var(--night); color: var(--white);
+  animation: pop .4s var(--ease-out);
+}
+/* Múltipla escolha: a tecla mostra um check quando marcada */
+.option.is-multi[aria-checked="true"] .key { font-size: 0; }
+.option.is-multi[aria-checked="true"] .key::after {
+  content: ""; width: 10px; height: 6px;
+  border: solid var(--white); border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+  animation: check .3s var(--ease-out) .05s both;
+}
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes check { from { opacity: 0; transform: translateY(-1px) rotate(-45deg) scale(.3); } to { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1); } }
+
+/* Duas colunas em listas longas no desktop */
+.options.is-grid { grid-template-columns: 1fr 1fr; }
+
+/* Opção "Não tenho agora" */
+.skip {
+  margin-top: 14px;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  text-decoration: underline; text-underline-offset: 3px;
+  transition: color .2s;
+}
+
+
+/* Escolha final: dois blocos grandes */
+.finals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.final {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  min-height: 176px;
+  padding: 22px;
+  text-align: left;
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: var(--r-lg);
+  transition: border-color .2s, background-color .25s, transform .35s var(--ease-out);
+}
+
+.final:active { transform: translateY(-1px) scale(.98); transition-duration: .12s; }
+.final[aria-checked="true"] { border-color: var(--night); background: var(--field); }
+.final-top { display: flex; align-items: center; justify-content: space-between; }
+.final-title { font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.final-sub { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+/* Círculo da seta: o Night "enche" a partir do centro */
+.circle-arrow {
+  position: relative;
+  display: inline-grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--night);
+  font-size: 18px;
+  overflow: hidden;
+  transition: color .25s;
+}
+.circle-arrow::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: var(--night);
+  transform: scale(0);
+  transition: transform .4s var(--ease-out);
+}
+.circle-arrow > span { position: relative; transition: transform .3s var(--ease-out); }
+.final[aria-checked="true"] .circle-arrow { color: var(--white); }
+.final[aria-checked="true"] .circle-arrow::before { transform: scale(1); }
+
+
+
+
+.legal { margin-top: 24px; font-size: 13px; color: var(--muted); }
+.legal a { color: var(--muted); transition: color .2s; }
+
+
+/* ---------- Ações ---------- */
+.actions { display: flex; align-items: center; gap: 20px; margin-top: 28px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--night);           /* texto em coral é sempre Night */
+  font-size: 16px; font-weight: 600;
+  transition: background-color .2s, transform .3s var(--ease-out);
+}
+
+.btn:active { transform: scale(.97); transition-duration: .1s; }
+.btn-arrow { display: inline-block; transition: transform .3s var(--ease-out); }
+
+.btn[hidden] { display: none; }
+
+/* Abertura: a seta do Começar dá um toque para a direita de tempos em tempos */
+.intro .btn-arrow { animation: cutuca 2.8s var(--ease) 1.6s infinite; }
+
+@keyframes cutuca { 0%, 70%, 100% { transform: none; } 80% { transform: translateX(5px); } 90% { transform: translateX(0); } }
+
+.enter-hint { font-size: 13px; color: var(--muted); }
+.enter-hint kbd {
+  font: inherit; font-weight: 600; color: var(--night);
+  padding: 2px 7px; border: 1px solid var(--hair); border-radius: var(--r-sm);
+}
+
+/* Tela de saída (antes do redirecionamento) */
+.exit .q-title { font-size: 44px; }
+.exit-line { margin-top: 28px; width: 140px; border-radius: 3px; }
+
+/* Honeypot: fora da tela, sem display:none para não dar pista a bots simples */
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .side { display: none; }
+
+  .mhead {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px var(--gutter);
+    background: var(--white);
+  }
+  .mhead .brand { width: 80px; }
+
+  .topbar { min-height: 48px; padding: 6px var(--gutter); }
+  .topbar .count { display: none; }       /* no mobile o contador fica no cabeçalho */
+  .stage-area { align-items: flex-start; padding: 16px var(--gutter) 40px; }
+  .eyebrow { display: block; }
+
+  .q-title { font-size: 26px; }
+  .intro .q-title { font-size: 36px; }
+  .intro .q-help { font-size: 17px; }
+  .q-body { margin-top: 24px; }
+
+  .options.is-grid { grid-template-columns: 1fr; }
+  .finals { grid-template-columns: 1fr; }
+  .final { min-height: 0; gap: 20px; flex-direction: row; align-items: center; }
+  .final-top { order: 2; }
+  .final .key { display: none; }  /* atalho de teclado não faz sentido no toque */
+
+  .actions { margin-top: 24px; }
+  .actions .btn { flex: 1; }
+  .enter-hint { display: none; }
+  .exit .q-title { font-size: 32px; }
+}
+
+@media (max-width: 380px) {
+  :root { --gutter: 16px; }
+  .q-title { font-size: 24px; }
+  .intro .q-title { font-size: 31px; }
+}
+
+/* =========================================================
+   Celular: cara de aplicativo
+   - Cabeçalho fixo com logo, contador e progresso.
+   - Na abertura e nas telas de escolha, o botão fica preso no rodapé (zona do polegar).
+   - Nas telas de digitar, o botão fica logo abaixo do campo (fica acima do teclado).
+   - Respeita notch e barra do iPhone (safe areas).
+   ========================================================= */
+@media (max-width: 860px) {
+  .main { min-height: 100dvh; }
+
+  .mtop {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--white);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .mhead {
+    min-height: 56px;
+    padding: 10px calc(var(--gutter) + env(safe-area-inset-right, 0px)) 10px calc(var(--gutter) + env(safe-area-inset-left, 0px));
+  }
+
+  .topbar { min-height: 44px; padding: 4px calc(var(--gutter) + env(safe-area-inset-right, 0px)) 0 calc(var(--gutter) + env(safe-area-inset-left, 0px)); }
+  .back { min-height: 44px; padding: 0 12px 0 0; }           /* área de toque de 44px */
+  .back:active { color: var(--night); }
+
+  .stage-area {
+    padding-left: calc(var(--gutter) + env(safe-area-inset-left, 0px));
+    padding-right: calc(var(--gutter) + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+  .stage-area { flex-direction: column; align-items: stretch; }
+  .screen { display: flex; flex-direction: column; flex: 1; }
+
+  /* Rodapé fixo: abertura, escolha única e múltipla */
+  .intro .actions,
+  .screen[data-tipo="escolha"] .actions,
+  .screen[data-tipo="multipla"] .actions {
+    position: sticky; bottom: 0; z-index: 5;
+    margin: 24px calc(-1 * var(--gutter)) calc(-32px - env(safe-area-inset-bottom, 0px));
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--white);
+    border-top: 1px solid var(--hair);
+  }
+  .screen[data-tipo="escolha"] .actions:has(.btn[hidden]) { display: none; }
+  .intro { justify-content: space-between; }
+  .intro .actions { margin-top: auto; border-top: 0; }
+  .intro .q-title { margin-top: 12px; }
+
+  /* Toque: retorno imediato ao pressionar */
+  .option:active { transform: scale(.98); background: var(--field); }
+  .skip { min-height: 44px; display: inline-flex; align-items: center; }
+  .skip:active { color: var(--night); }
+
+  .final { min-height: 84px; padding: 18px 20px; border-radius: var(--r); }
+  .final-title { font-size: 22px; }
+  .circle-arrow { width: 40px; height: 40px; }
+
+  .legal { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+/* ---------- Hover: só onde existe mouse ----------
+   No toque o navegador "simula" hover e o estado fica preso depois do toque.
+   Por isso todo :hover mora aqui. No toque, o retorno visual vem do :active. */
+@media (hover: hover) and (pointer: fine) {
+  .back:hover { color: var(--night); }
+  .back:hover .back-arrow { transform: translateX(-4px); }
+  .input:hover { border-color: #B9B9C8; }
+  .option:hover { border-color: var(--night); }
+  .option:hover .option-text { transform: translateX(4px); }
+  .option:hover .key { border-color: var(--night); color: var(--night); }
+  .skip:hover { color: var(--night); }
+  .final:hover { border-color: var(--night); transform: translateY(-4px); }
+  .final:hover .circle-arrow { color: var(--white); }
+  .final:hover .circle-arrow::before { transform: scale(1); }
+  .final:hover .circle-arrow > span { transform: translateX(3px); }
+  .legal a:hover { color: var(--night); }
+  .btn:hover { background: #F5643F; transform: translateY(-2px); }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
+  .intro .btn:hover .btn-arrow { animation: none; }
+}
+
+/* =========================================================
+   Animações de tela
+   Só transform e opacity.
+   1) O título entra palavra por palavra, subindo de trás de uma máscara.
+   2) Apoio, campos, opções e botão entram em seguida, escalonados (--i).
+   3) A tela anterior sai subindo e some. Voltar inverte a direção.
+   ========================================================= */
+
+/* 1. Palavras do título */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* folga para acentos e descendentes não serem cortados pela máscara */
+  padding: .1em 0 .14em;
+  margin: -.1em 0 -.14em;
+}
+.wi {
+  display: inline-block;
+  animation: palavra .7s var(--ease-out) both;
+  animation-delay: calc(var(--w, 0) * 40ms);
+}
+.screen[data-dir="back"] .wi { animation-name: palavra-volta; }
+@keyframes palavra      { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes palavra-volta { from { transform: translateY(-110%); } to { transform: none; } }
+
+/* 2. Demais elementos */
+.anim {
+  /* backwards: segura o estado inicial durante o atraso e não prende o final
+     (assim o hover/clique com transform continua funcionando depois) */
+  animation: entra-baixo .6s var(--ease-out) backwards;
+  animation-delay: calc(160ms + var(--i, 0) * 60ms);
+}
+.screen[data-dir="back"] .anim { animation-name: entra-cima; }
+@keyframes entra-baixo { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes entra-cima  { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+
+/* 3. Saída */
+.screen.is-leaving { pointer-events: none; animation: sai-cima .24s var(--ease) both; }
+.screen.is-leaving[data-dir="back"] { animation-name: sai-baixo; }
+@keyframes sai-cima  { to { opacity: 0; transform: translateY(-20px); } }
+@keyframes sai-baixo { to { opacity: 0; transform: translateY(20px); } }
+
+@keyframes fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+/* Entrada da página: lateral aparece uma vez, em sequência */
+.side .brand, .side .label, .side-foot { animation: fade-in .6s var(--ease) both; }
+.side .label { animation-delay: .1s; }
+.side-foot { animation-delay: .5s; }
+.stage { animation: entra-lado .55s var(--ease-out) both; }
+.stage:nth-child(1) { animation-delay: .12s; }
+.stage:nth-child(2) { animation-delay: .17s; }
+.stage:nth-child(3) { animation-delay: .22s; }
+.stage:nth-child(4) { animation-delay: .27s; }
+.stage:nth-child(5) { animation-delay: .32s; }
+.stage:nth-child(6) { animation-delay: .37s; }
+.stage:nth-child(7) { animation-delay: .42s; }
+.stage:nth-child(n+8) { animation-delay: .47s; }
+@keyframes entra-lado { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+
+/* Erro: shake curto (2 oscilações) e mensagem com fade */
+.shake { animation: shake .3s var(--ease); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.error.show { animation: entra-erro .3s var(--ease-out) both; }
+@keyframes entra-erro { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* Envio: três pontos dentro do círculo da opção escolhida */
+.final.is-loading { border-color: var(--night); background: var(--field); pointer-events: none; transform: none; }
+.final.is-loading .circle-arrow { color: var(--white); }
+.final.is-loading .circle-arrow::before { transform: scale(1); }
+.final:disabled:not(.is-loading) { opacity: .4; cursor: default; transform: none; transition: opacity .3s; }
+.dots { display: inline-flex; gap: 4px; position: relative; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: ponto 1s infinite both; }
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes ponto { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+/* Tela de saída: fio que se completa antes do redirecionamento */
+.exit-fill { animation: completa 1s var(--ease-out) .25s both; }
+@keyframes completa { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Movimento reduzido: sem deslocamento, só fades curtos ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+  .wi, .screen[data-dir="back"] .wi { animation: fade-in .2s linear both !important; }
+  .anim, .screen[data-dir="back"] .anim { animation: fade-in .2s linear backwards !important; }
+  .screen.is-leaving, .screen.is-leaving[data-dir="back"] { animation: fade-out .12s linear both !important; }
+  .stage, .count-n { animation: fade-in .2s linear both !important; }
+  .shake, .intro .btn-arrow, .key, .key::after, .error-mark { animation: none !important; }
+  .exit-fill { animation: none !important; transform: scaleX(1); }
+  .option:active, .final:active, .btn:active, .final:hover, .btn:hover { transform: none; }
+  .btn:hover .btn-arrow, .back:hover .back-arrow, .final:hover .circle-arrow > span,
+  .option:hover .option-text, .stage.is-active .stage-t { transform: none; }
+}
