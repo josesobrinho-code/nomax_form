@@ -7,11 +7,13 @@ As respostas vão para uma planilha Google Sheets via Google Apps Script e, opci
 
 | Arquivo | Para quê |
 |---|---|
-| `index.html` | Página. Tem o comentário indicando onde entra o snippet do GTM. |
+| `index.html` | Formulário. Tem o comentário indicando onde entra o snippet do GTM. |
+| `obrigado.html` + `obrigado.js` | Página de obrigado depois do envio. Mostra o primeiro nome, o código da aplicação e, quando existir, o botão para a carta ou a VSL. |
+| `politica-de-privacidade.html` | Política de privacidade (LGPD). **Preencher razão social, CNPJ e e-mail** (marcados com borda tracejada). |
 | `styles.css` | Identidade visual da Nômax. |
 | `app.js` | Motor: navegação, validação, progresso salvo, origem, `lead_id`, envio, `dataLayer`. |
 | `questions.js` | Perguntas, opções e etapas. **Editar aqui** para mudar o texto ou desligar uma pergunta (`ativo: false`). |
-| `config.js` | URLs da carta, da VSL e do Apps Script. Chaves `PECA_OBRIGATORIA`, `MOSTRAR_FATURAMENTO`, `ENVIO_PARCIAL`. |
+| `config.js` | URLs da carta, da VSL e do Apps Script. Chaves `PAGINA_OBRIGADO`, `PECA_OBRIGATORIA`, `MOSTRAR_FATURAMENTO`, `ENVIO_PARCIAL`. |
 | `apps-script/Code.gs` | Recebe o envio e grava na aba Leads. Repassa ao webhook. |
 | `apps-script/Painel.gs` | Versão original do painel (aba Geral). A planilha em uso tem uma versão ajustada no próprio Apps Script: se for atualizar, copie a de lá para cá. |
 
@@ -93,10 +95,16 @@ O `.vercelignore` impede que `apps-script/` e este README fiquem públicos no si
 
 ### Antes de mandar tráfego real
 
-- `CARTA_URL` e `VSL_URL` no `config.js` ainda apontam para `exemplo.com`.
 - As faixas de faturamento e de investimento ainda são `[Faixa 1]`…`[Faixa 4]` (o lead vê isso). Para esconder: `MOSTRAR_FATURAMENTO: false` no `config.js` e `ativo: false` na pergunta `investimento_midia` do `questions.js`.
-- `POLITICA_URL` ainda é `#politica-de-privacidade`.
+- Preencher razão social, CNPJ e e-mail na `politica-de-privacidade.html` (e revisar com o jurídico).
 - A URL do Apps Script fica visível no `config.js` (é assim que formulários estáticos funcionam). O honeypot descarta bots simples.
+
+## Depois do envio
+
+- Com `PAGINA_OBRIGADO: true` (padrão), o lead vai para `obrigado.html?lead_id=...&pref=ler|assistir&utm_...`.
+- Se `CARTA_URL` / `VSL_URL` estiverem preenchidas, a página de obrigado mostra o botão "Ler a carta" ou "Assistir ao vídeo", com `lead_id` e UTMs.
+- Com `PAGINA_OBRIGADO: false` e as URLs preenchidas, o lead vai direto para a carta ou a VSL.
+- Nome e e-mail nunca vão na URL. O primeiro nome passa para a página de obrigado só pela aba do navegador (sessionStorage).
 
 ## Origem do lead
 
@@ -116,6 +124,9 @@ Sugestão de `ref` por entrada: `ig_gabriel`, `ig_matheus`, `yt_ep12`, `meta_<ca
 | `form_step` | Cada pergunta vista | `step_id`, `step_number`, `lead_id` |
 | `form_submit` | Escolheu ler/assistir | `preferencia`, `lead_id` |
 | `generate_lead` | Envio concluído | `preferencia`, `lead_id` |
+| `thank_you_view` | Página de obrigado aberta | `preferencia`, `lead_id` |
+
+Para medir conversão no Meta e no Google Ads, use o evento `thank_you_view` ou a URL `/obrigado.html`.
 
 ## Checklist de teste
 

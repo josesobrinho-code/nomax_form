@@ -622,3 +622,73 @@ textarea.input { min-height: 136px; resize: vertical; line-height: 1.5; }
   .btn:hover .btn-arrow, .back:hover .back-arrow, .final:hover .circle-arrow > span,
   .option:hover .option-text, .stage.is-active .stage-t { transform: none; }
 }
+
+/* =========================================================
+   Páginas simples: obrigado e política de privacidade
+   ========================================================= */
+.simple {
+  display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100dvh;
+}
+.simple-head {
+  padding: calc(32px + env(safe-area-inset-top, 0px)) 56px 0;
+}
+.simple-main {
+  flex: 1;
+  display: flex; align-items: center;
+  padding: 40px 56px 64px;
+}
+.simple-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  padding: 20px 56px calc(20px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--hair);
+  font-size: 13px; color: var(--muted);
+}
+.simple-foot a { color: var(--muted); }
+
+/* Obrigado */
+.thanks { width: 100%; max-width: 600px; }
+.done-mark {
+  display: grid; place-items: center;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--night); color: var(--white);
+  margin-bottom: 28px;
+  animation: pop .6s var(--ease-out) .05s both;
+}
+.done-mark svg { width: 24px; height: 24px; animation: aparece .4s var(--ease-out) .35s both; }
+@keyframes aparece { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+.thanks .label { display: block; margin-bottom: 14px; }
+a.btn { text-decoration: none; }
+.thanks .q-title { font-size: 48px; max-width: 16ch; }
+.thanks .q-help { font-size: 18px; max-width: 46ch; margin-top: 20px; }
+.thanks .actions { margin-top: 36px; }
+.thanks .actions[hidden] { display: none; }
+.thanks-code { margin-top: 40px; font-size: 13px; color: var(--muted); }
+.thanks-code strong { color: var(--night); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+/* Política */
+.doc { width: 100%; max-width: 680px; }
+.doc .q-title { font-size: 40px; }
+.doc .doc-meta { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.doc h2 { font-size: 18px; margin: 40px 0 10px; }
+.doc p, .doc li { font-size: 16px; line-height: 1.6; }
+.doc p + p { margin-top: 12px; }
+.doc ul { margin: 10px 0 0; padding-left: 20px; }
+.doc li + li { margin-top: 6px; }
+.doc .pendente { background: var(--field); border: 1px dashed var(--muted); padding: 0 6px; border-radius: var(--r-sm); font-weight: 500; }
+.simple-main.is-doc { align-items: flex-start; }
+
+@media (max-width: 860px) {
+  .simple-head { padding: calc(20px + env(safe-area-inset-top, 0px)) var(--gutter) 0; }
+  .simple-head .brand { width: 80px; }
+  .simple-main { align-items: flex-start; padding: 48px var(--gutter) 40px; }
+  .simple-foot { padding: 18px var(--gutter) calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .thanks .q-title { font-size: 36px; }
+  .thanks .q-help { font-size: 17px; }
+  .thanks .actions .btn { flex: 1; }
+  .doc .q-title { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done-mark, .done-mark svg { animation: fade-in .2s linear both !important; }
+}

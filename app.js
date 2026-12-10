@@ -343,7 +343,7 @@
     // Ações
     if (q.tipo === "final") {
       html += '<p class="legal anim"' + s() + '>Ao enviar, você concorda com a <a href="' +
-        esc(CFG.POLITICA_URL || "#politica-de-privacidade") + '">Política de privacidade</a>.</p>';
+        esc(CFG.POLITICA_URL || "politica-de-privacidade.html") + '" target="_blank" rel="noopener">Política de privacidade</a>.</p>';
     } else if (q.tipo === "escolha") {
       // Escolha única avança sozinha. O botão só aparece se já houver resposta (lead voltou).
       html += '<div class="actions anim"' + s() + ">" + BTN_CONTINUAR(!r[q.id]) + "</div>";
@@ -626,10 +626,11 @@
   /* =========================================================
      14. Envio e redirecionamento
      ========================================================= */
-  function urlDestino(base) {
+  function urlDestino(base, extras) {
     let u;
     try { u = new URL(base, location.href); } catch (e) { return base; }
     u.searchParams.set("lead_id", leadId());
+    Object.keys(extras || {}).forEach((k) => u.searchParams.set(k, extras[k]));
     const f = origem.first || {};
     PARAMS_REDIRECT.forEach((k) => { if (f[k]) u.searchParams.set(k, f[k]); });
     return u.toString();
@@ -768,8 +769,19 @@
     escolhido.setAttribute("aria-busy", "true");
     $(".circle-arrow", escolhido).innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
 
-    const destino = urlDestino(CFG[op.destino] || "");
+    // Página de obrigado enquanto a carta/VSL não existir (ou se PAGINA_OBRIGADO estiver ligada)
+    const urlFinal = CFG[op.destino] || "";
+    const pref = op.destino === "VSL_URL" ? "assistir" : "ler";
+    const paraObrigado = CFG.PAGINA_OBRIGADO !== false || !urlFinal;
+    const destino = paraObrigado ? urlDestino("obrigado.html", { pref: pref }) : urlDestino(urlFinal);
     const payload = montarPayload("completo", q.id);
+    // A página de obrigado usa o primeiro nome para personalizar (fica só nesta aba)
+    try {
+      sessionStorage.setItem("nomax_obrigado", JSON.stringify({
+        nome: String(estado.respostas.nome || "").trim().split(/\s+/)[0] || "",
+        pref: pref, lead_id: payload.lead_id
+      }));
+    } catch (e) { /* sem sessionStorage */ }
     const bot = !!payload.website;
 
     evento("form_submit", { preferencia: op.rotulo, lead_id: payload.lead_id });
@@ -785,7 +797,7 @@
     store.apagar(CHAVE_ESTADO);
     store.apagar(CHAVE_LEAD);
 
-    saida = op.saida || "Abrindo.";
+    saida = paraObrigado ? "Enviando suas respostas." : (op.saida || "Abrindo.");
     render("next");
     await espera(reduzMovimento.matches ? 400 : T_TELA_SAIDA);
     location.assign(destino);
