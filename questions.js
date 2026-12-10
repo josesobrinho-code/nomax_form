@@ -1,5 +1,5 @@
 /*
- * Perguntas do formulário. RASCUNHO, aguardando aprovação do Gabriel.
+ * Perguntas do formulário.
  *
  * Para editar uma pergunta, mude o texto aqui. Para desligar, use `ativo: false`.
  * Tipos aceitos: texto, texto_longo, telefone, email, url, campos (2 campos na mesma tela),
@@ -76,11 +76,18 @@ window.NOMAX_PERGUNTAS = [
     erro: "Conte em poucas palavras o que a empresa vende."
   },
   {
-    // ⚠️ Faixas a definir pelo Gabriel. Liga e desliga em config.js (MOSTRAR_FATURAMENTO).
+    // Liga e desliga em config.js (MOSTRAR_FATURAMENTO).
     id: "faturamento", etapa: "negocio", tipo: "escolha", obrigatorio: true,
     flag: "MOSTRAR_FATURAMENTO",
-    pergunta: "Faturamento mensal da empresa",
-    opcoes: ["[Faixa 1]", "[Faixa 2]", "[Faixa 3]", "[Faixa 4]"]
+    pergunta: "Qual o faturamento mensal da sua empresa?",
+    opcoes: [
+      "Até R$50 mil",
+      "R$50 mil a R$150 mil",
+      "R$150 mil a R$500 mil",
+      "R$500 mil a R$1 milhão",
+      "R$1 milhão a R$5 milhões",
+      "Acima de R$5 milhões"
+    ]
   },
 
   // 04 Aquisição
@@ -92,10 +99,16 @@ window.NOMAX_PERGUNTAS = [
     exclusiva: "Ainda não investe em aquisição" // desmarca as outras quando escolhida
   },
   {
-    // ⚠️ Faixas a definir pelo Gabriel.
     id: "investimento_midia", etapa: "aquisicao", tipo: "escolha", obrigatorio: true,
     pergunta: "Quanto investe por mês em mídia paga?",
-    opcoes: ["[Faixa 1]", "[Faixa 2]", "[Faixa 3]", "[Faixa 4]"]
+    opcoes: [
+      "Até R$3 mil",
+      "De R$3 mil a R$5 mil",
+      "De R$5 mil a R$10 mil",
+      "De R$10 mil a R$20 mil",
+      "De R$20 mil a R$50 mil",
+      "R$50 mil ou mais"
+    ]
   },
 
   // 05 Equipe

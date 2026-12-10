@@ -95,7 +95,6 @@ O `.vercelignore` impede que `apps-script/` e este README fiquem públicos no si
 
 ### Antes de mandar tráfego real
 
-- As faixas de faturamento e de investimento ainda são `[Faixa 1]`…`[Faixa 4]` (o lead vê isso). Para esconder: `MOSTRAR_FATURAMENTO: false` no `config.js` e `ativo: false` na pergunta `investimento_midia` do `questions.js`.
 - Preencher razão social, CNPJ e e-mail na `politica-de-privacidade.html` (e revisar com o jurídico).
 - A URL do Apps Script fica visível no `config.js` (é assim que formulários estáticos funcionam). O honeypot descarta bots simples.
 
@@ -147,7 +146,6 @@ Para medir conversão no Meta e no Google Ads, use o evento `thank_you_view` ou 
 ## Pendências
 
 1. Gabriel aprovar as perguntas (principalmente 8, 10 e 13).
-2. Faixas de faturamento e de investimento em mídia (hoje `[Faixa 1]`…`[Faixa 4]`).
 3. URLs definitivas da carta e da VSL.
 4. Link da política de privacidade (`POLITICA_URL` no `config.js`).
 5. Domínio final.

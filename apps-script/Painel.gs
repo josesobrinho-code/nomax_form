@@ -156,7 +156,7 @@ function montarAux_(aux) {
           );
         } else {
           aux.getRange(2, col).setFormula(
-            '=IFERROR(QUERY(FILTER(ARRAYFORMULA(IF(LEN(' + L + '),' + L + ',"(não informado)")),' + filtroPeriodo_() + '),' +
+            '=IFERROR(QUERY(FILTER(ARRAYFORMULA(IF(LEN(' + L + '),TO_TEXT(' + L + '),"(não informado)")),' + filtroPeriodo_() + '),' +
             '"select Col1, count(Col1) group by Col1 order by count(Col1) desc label count(Col1) \'\'",0),"")'
           );
         }
@@ -177,7 +177,9 @@ function montarAux_(aux) {
   // Últimos 10 leads completos (qualquer período)
   aux.getRange(1, col, 1, 8).setValues([['data', 'nome', 'whatsapp', 'empresa', 'papel', 'origem', 'status', 'preferencia']]);
   aux.getRange(2, col).setFormula(
-    '=IFERROR(QUERY({L_DATA_HORA,L_NOME,L_WHATSAPP,L_EMPRESA,L_PAPEL,L_UTM_SOURCE,L_STATUS_LEAD,L_PREFERENCIA,L_PREENCHIMENTO},' +
+    // TO_TEXT: o QUERY descarta texto quando a coluna mistura números (ex.: empresa "138838")
+    '=IFERROR(QUERY({L_DATA_HORA,ARRAYFORMULA(TO_TEXT(L_NOME)),ARRAYFORMULA(TO_TEXT(L_WHATSAPP)),ARRAYFORMULA(TO_TEXT(L_EMPRESA)),' +
+    'ARRAYFORMULA(TO_TEXT(L_PAPEL)),ARRAYFORMULA(TO_TEXT(L_UTM_SOURCE)),ARRAYFORMULA(TO_TEXT(L_STATUS_LEAD)),ARRAYFORMULA(TO_TEXT(L_PREFERENCIA)),L_PREENCHIMENTO},' +
     '"select Col1, Col2, Col3, Col4, Col5, Col6, Col7, Col8 where Col1 is not null and Col9 = \'Completo\' order by Col1 desc limit 10",0),"")'
   );
   mapa._recentes = { col: col };
