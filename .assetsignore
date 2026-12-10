@@ -1,0 +1,11 @@
+# Arquivos que não vão para o site publicado no Cloudflare
+.git
+.gitignore
+.vercelignore
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+README.md
+apps-script
+.DS_Store

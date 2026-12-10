@@ -1,0 +1,11 @@
+// Publicação no Cloudflare Workers (site estático, sem build).
+// Deploy manual: npx wrangler deploy
+// Deploy automático: conectar o repositório no painel do Cloudflare (Settings → Build),
+// com Build command vazio e Deploy command "npx wrangler deploy".
+{
+  "name": "nomax-form",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "."
+  }
+}
