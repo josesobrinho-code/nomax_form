@@ -8,7 +8,7 @@ As respostas vão para uma planilha Google Sheets via Google Apps Script e, opci
 | Arquivo | Para quê |
 |---|---|
 | `index.html` | Formulário. Tem o comentário indicando onde entra o snippet do GTM. |
-| `obrigado.html` + `obrigado.js` | Página de obrigado depois do envio. Mostra o primeiro nome, o código da aplicação e, quando existir, o botão para a carta ou a VSL. |
+| `obrigado.html` + `obrigado.js` | Página de obrigado depois do envio. Mostra o primeiro nome e, quando existir, o botão para a carta ou a VSL. |
 | `politica-de-privacidade.html` | Política de privacidade (LGPD). **Preencher razão social, CNPJ e e-mail** (marcados com borda tracejada). |
 | `styles.css` | Identidade visual da Nômax. |
 | `app.js` | Motor: navegação, validação, progresso salvo, origem, `lead_id`, envio, `dataLayer`. |

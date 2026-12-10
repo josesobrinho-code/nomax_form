@@ -663,8 +663,6 @@ a.btn { text-decoration: none; }
 .thanks .q-help { font-size: 18px; max-width: 46ch; margin-top: 20px; }
 .thanks .actions { margin-top: 36px; }
 .thanks .actions[hidden] { display: none; }
-.thanks-code { margin-top: 40px; font-size: 13px; color: var(--muted); }
-.thanks-code strong { color: var(--night); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 
 /* Política */
 .doc { width: 100%; max-width: 680px; }

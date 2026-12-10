@@ -1,7 +1,6 @@
 /*
  * Nômax · Página de obrigado
- * Mostra o primeiro nome (guardado só nesta aba pelo formulário), o código da aplicação
- * e, se a carta/VSL já existir no config.js, um botão para ela com lead_id e UTMs.
+ * Mostra o primeiro nome (guardado só nesta aba pelo formulário) e, se a carta/VSL já existir no config.js, um botão para ela com lead_id e UTMs.
  */
 (function () {
   "use strict";
@@ -23,12 +22,6 @@
     var wi = document.createElement("span"); wi.className = "wi"; wi.style.setProperty("--w", i); wi.textContent = p;
     w.appendChild(wi); titulo.appendChild(w); titulo.appendChild(document.createTextNode(" "));
   });
-
-  // Código da aplicação (ajuda o time a achar a linha na planilha)
-  if (/^[a-z0-9]{6,40}$/i.test(leadId)) {
-    document.getElementById("codigo-id").textContent = leadId;
-    document.getElementById("codigo").hidden = false;
-  }
 
   // Botão para a carta ou a VSL, só quando a URL existir
   var base = pref === "assistir" ? CFG.VSL_URL : CFG.CARTA_URL;
